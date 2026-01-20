@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';   // ✅ REQUIRED
 import { Router } from '@angular/router';
 import { PaymentService } from '../../payment.service';
+import { Payment } from '../../../models/payment';
 
 @Component({
   selector: 'app-payment-list',
@@ -11,7 +12,7 @@ import { PaymentService } from '../../payment.service';
 })
 export class PaymentListComponent implements OnInit {
 
-  payments: any[] = [];
+  payments: Payment[] = [];
 
   constructor(
     private service: PaymentService,
@@ -28,11 +29,32 @@ export class PaymentListComponent implements OnInit {
     });
   }
 
+  // deletePayment(id: number) {
+  //   this.service.delete(id).subscribe(() => {
+  //     this.loadPayments();
+  //   });
+  // }
+
   deletePayment(id: number) {
-    this.service.delete(id).subscribe(() => {
-      this.loadPayments();
-    });
+
+  const confirmed = confirm('Are you sure you want to delete this payment?');
+
+  if (!confirmed) {
+    return;
   }
+
+  this.service.delete(id).subscribe({
+    next: () => {
+      alert('Payment deleted successfully');
+      this.loadPayments();   // refresh list
+    },
+    error: (err) => {
+      alert('Delete failed');
+      console.error(err);
+    }
+  });
+}
+
 
   editPayment(id: number) {
     this.router.navigate(['/payments/edit', id]);

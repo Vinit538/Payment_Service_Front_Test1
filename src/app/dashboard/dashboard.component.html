@@ -36,23 +36,15 @@
       Get / Delete Payment by ID
     </h2>
 
-    <input
-      type="number"
-      [(ngModel)]="paymentId"
-      placeholder="Enter Payment ID"
-      class="w-full border px-3 py-2 rounded mb-4"
-    />
+    <input type="number" [(ngModel)]="paymentId" placeholder="Enter Payment ID"
+      class="w-full border px-3 py-2 rounded mb-4" />
 
     <div class="flex gap-4 mb-4">
-      <button
-        (click)="getById()"
-        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+      <button (click)="getById()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
         Get Payment
       </button>
 
-      <button
-        (click)="deleteById()"
-        class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+      <button (click)="deleteById()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
         Delete Payment
       </button>
     </div>
@@ -63,21 +55,40 @@
     </p>
 
     <!-- PAYMENT RESULT -->
-    <div *ngIf="payment" class="border rounded p-4 bg-gray-50">
-      <p><strong>ID:</strong> {{ payment.id }}</p>
-      <p><strong>Payer:</strong> {{ payment.payerName }}</p>
-      <p><strong>Amount:</strong> {{ payment.amount }}</p>
-      <p><strong>Status:</strong>
-        <span
-          class="px-2 py-1 rounded text-white"
-          [ngClass]="{
-            'bg-green-600': payment.status === 'SUCCESS',
-            'bg-yellow-500': payment.status === 'PENDING',
-            'bg-red-600': payment.status === 'FAILED'
-          }">
+    <div *ngIf="payment" class="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 border">
+
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold text-gray-700">
+          Payment Details
+        </h3>
+
+        <span class="text-xs font-semibold px-3 py-1 rounded-full text-white" [ngClass]="{
+        'bg-green-600': payment.status === 'SUCCESS',
+        'bg-yellow-500': payment.status === 'PENDING',
+        'bg-red-600': payment.status === 'FAILED'
+      }">
           {{ payment.status }}
         </span>
-      </p>
+      </div>
+
+      <div class="space-y-3 text-sm text-gray-600">
+        <div class="flex justify-between">
+          <span class="font-medium">Payment ID</span>
+          <span>{{ payment.id }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="font-medium">Payer</span>
+          <span>{{ payment.payerName }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="font-medium">Amount</span>
+          <span class="text-gray-900 font-semibold">
+            ₹ {{ payment.amount }}
+          </span>
+        </div>
+      </div>
     </div>
 
   </div>

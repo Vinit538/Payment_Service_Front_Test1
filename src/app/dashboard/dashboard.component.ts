@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';   // ✅ ADD THIS
+import { FormsModule } from '@angular/forms';
 import { PaymentService } from '../payment/payment.service';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule], // ✅ ADD FormsModule
+  imports: [CommonModule, FormsModule], // 
   templateUrl: './dashboard.component.html'
 })
 export class DashboardComponent implements OnInit {
@@ -20,12 +20,15 @@ export class DashboardComponent implements OnInit {
   payment: any = null;
   message = '';
 
-  constructor(private service: PaymentService) {}
+  constructor(private service: PaymentService) { }
 
   ngOnInit(): void {
     this.loadStats();
   }
 
+
+
+  
   loadStats() {
     this.service.getAll().subscribe((data: any[]) => {
       this.total = data.length;
@@ -33,6 +36,8 @@ export class DashboardComponent implements OnInit {
       this.failed = data.filter(p => p.status?.toUpperCase() === 'FAILED').length;
       this.pending = data.filter(p => p.status?.toUpperCase() === 'PENDING').length;
     });
+
+    
   }
 
   getById() {
@@ -68,11 +73,12 @@ export class DashboardComponent implements OnInit {
         this.message = 'Payment deleted successfully';
         this.payment = null;
         this.paymentId = 0;
+        // 🔄 Refresh dashboard data
         this.loadStats();
       },
-      error: () => {
-        this.message = 'Delete failed';
-      }
-    });
+        error: () => {
+          this.message = 'Delete failed';
+        }
+      });
   }
 }
